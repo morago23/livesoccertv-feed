@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveSoccerTV JSON Feed para OwnTV</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f1419; color: #e6edf3; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    code, pre { background: #161b22; padding: .2rem .4rem; border-radius: 6px; }
+    a { color: #58a6ff; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>LiveSoccerTV JSON Feed para OwnTV</h1>
+  <p>Endpoint público consumido por OwnTV: <a href="./partidos.json"><code>./partidos.json</code></a></p>
+  <div class="card" id="status">Cargando estado de <code>partidos.json</code>…</div>
+  <script>
+    fetch('./partidos.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        const esCount = (d.matches || []).filter(m => m.channels && m.channels.ES && m.channels.ES.length).length;
+        document.getElementById('status').innerHTML =
+          `<strong>Última actualización (UTC):</strong> ${d.updated_at || '—'}<br>` +
+          `<strong>Partidos publicados:</strong> ${(d.matches || []).length}<br>` +
+          `<strong>Con canales de España (ES):</strong> ${esCount}`;
+      })
+      .catch(() => {
+        document.getElementById('status').textContent = 'Todavía no se ha generado partidos.json.';
+      });
+  </script>
+</body>
+</html>
