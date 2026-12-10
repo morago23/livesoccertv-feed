@@ -2,8 +2,8 @@ name: Actualizar canales LiveSoccerTV
 
 on:
   schedule:
-    # Ejecuta cada 3 horas (00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 UTC)
-    - cron: '0 */3 * * *'
+    # Minuto :23 para evitar la saturación de :00 en GitHub Actions (cada 3 horas UTC)
+    - cron: '23 */3 * * *'
   workflow_dispatch:
   push:
     branches: [ main ]
@@ -39,8 +39,8 @@ jobs:
       - name: Instalar dependencias
         run: pip install --upgrade pip && pip install -r requirements.txt
 
-      - name: Ejecutar scraper de LiveSoccerTV (hoy + próximos 2 días)
-        run: python scraper.py --days 3 --max-matches 180 --workers 2 --delay-ms 600 --compact --output docs/partidos.json
+      - name: Ejecutar scraper de LiveSoccerTV (hoy + próximos 3 días)
+        run: python scraper.py --days 4 --max-matches 220 --workers 2 --delay-ms 600 --compact --output docs/partidos.json
 
       - name: Verificar JSON generado
         run: |
