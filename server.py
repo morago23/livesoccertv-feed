@@ -21,7 +21,7 @@ from scraper import scrape
 DATA_FILE = Path("docs/partidos.json")
 REFRESH_INTERVAL_SECONDS = 3 * 60 * 60  # 3 horas
 
-app = FastAPI(title="LiveSoccerTV Feed para OwnTV")
+app = FastAPI(title="Guía Deportiva JSON Feed")
 
 
 def _refresh_loop() -> None:

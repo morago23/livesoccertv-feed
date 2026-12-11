@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scraper de LiveSoccerTV (/es/) -> partidos.json para OwnTV.
+"""Generador de guía deportiva (horarios y programación de TV) en formato JSON.
 
 Extrae los partidos de hoy y los próximos días junto con su tabla completa de
 canales internacionales (ES, UK, US, DE, FR, IT, PT, LATAM, etc.) y genera un
@@ -48,9 +48,8 @@ DEFAULT_UA = (
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-# Mapa de la clase CSS de bandera en LiveSoccerTV (<span class="flag spain">) a código ISO-2.
-# Nota: OwnTV usa "UK" para Reino Unido además de "GB", así que normalizamos a "UK" para encajar
-# directamente con los prefijos IPTV ("UK| TNT Sports 1") y los filtros de país de OwnTV.
+# Mapa de la clase CSS de bandera (<span class="flag spain">) a código ISO-2.
+# Normalizamos Reino Unido a "UK" para mantener consistencia en los códigos de país.
 FLAG_TO_ISO: dict[str, str] = {
     "spain": "ES",
     "great-britain": "UK",
